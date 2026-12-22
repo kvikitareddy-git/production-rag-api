@@ -50,7 +50,7 @@ def check(base, demo=False):
         page.get_by_text("When are travel receipts due?").click()
         expect(page.locator(".answer p")).to_contain_text("14 calendar days")
         if demo:
-            expect(page.get_by_text("Models unavailable.", exact=False)).to_have_count(0)
+            expect(page.get_by_text("Models unavailable.")).to_have_count(0)
         picture("answer")
         button("Travel Handbook.pdf · p. 1").click()
         expect(page.locator("mark")).to_contain_text("14 calendar days")

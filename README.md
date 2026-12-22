@@ -1,5 +1,9 @@
 # Folio · Production RAG API
 
+**[Try the live demo](https://kvikitareddy-git.github.io/production-rag-api/)** · [How the browser version works](#browser-demo) · [Run the API](#quick-start)
+
+Select **What is the warranty for AX-401?** to try the sample library. Open the page 1 citation to check the answer. You can also use your own searchable PDF. The public demo processes documents in your browser and clears them on refresh.
+
 Folio answers questions about PDFs and shows the exact page behind each answer. Click a citation to see the highlighted passage, inspect how other passages ranked, or flag an answer that missed the point.
 
 **FastAPI · React · SQLite · ONNX Runtime · BM25 · Redis · Docker**
@@ -33,11 +37,11 @@ Run `docker compose down` to stop the app. The named volume retains the SQLite i
 
 | Stage | What changed | How to inspect it |
 | --- | --- | --- |
-| v1 | Page-preserving PDF ingestion, overlapping chunks, MiniLM embeddings, vector search and cited answers | Run the v1 commit and open `/docs` |
-| v2 | BM25, reciprocal rank fusion, exact identifier preference and a neural reranker | Send the same query with `vector`, `hybrid` and `rerank` |
-| v3 | Sentence scoring, evaluation, server-sent events, caching, request limits, feedback, dashboards, Docker and CI | Run the full React workspace |
+| [v1](https://github.com/kvikitareddy-git/production-rag-api/tree/cf2554895cb1a4f272a19a8d754498a37e91df37) | Page-preserving PDF ingestion, overlapping chunks, MiniLM embeddings, vector search and cited answers | Run the v1 commit and open `/docs` |
+| [v2](https://github.com/kvikitareddy-git/production-rag-api/tree/bf046b3e5b8a34ab6837e153e1a98b1ccec298c6) | BM25, reciprocal rank fusion, exact identifier preference and a neural reranker | Send the same query with `vector`, `hybrid` and `rerank` |
+| [v3](https://github.com/kvikitareddy-git/production-rag-api/tree/0b7eb285a62c06fb38b8ac79746b467e3e1d133d) | Sentence scoring, evaluation, server-sent events, caching, request limits, feedback, dashboards, Docker and CI | Run the full React workspace |
 
-Use `git log --oneline --reverse` to see the milestones. The source archive also contains local tags `v1`, `v2` and `v3`.
+Use `git log --oneline --reverse` to see the milestones. The links above open the exact code at each step.
 
 ## What the benchmark showed
 
@@ -70,6 +74,24 @@ python -m uvicorn rag.api:app --host 127.0.0.1 --port 8000
 ```
 
 On Windows, create the environment with `py -3.12 -m venv .venv` and activate it with `.venv\Scripts\Activate.ps1` in PowerShell. For frontend development, keep FastAPI running and run `npm --prefix web run dev` in another terminal. The Vite proxy sends API calls to port 8000.
+
+## Browser demo
+
+The demo runs the same React workspace with PDF.js, a WordPiece tokenizer and both pinned MiniLM models in a Web Worker through ONNX Runtime Web. The first question can download about 60 MB. A text search fallback is labeled in the answer when models are unavailable. Uploaded files, search history and votes stay in memory in the current tab. Refresh to clear them. The Evaluation page shows the Python benchmark, while Analytics shows this browser session.
+
+The browser build accepts searchable PDFs up to 10 MiB, 100 pages and 800 passages. PDF.js text ordering can differ from PyMuPDF. Use the Docker version for persistent storage, shared Redis caching, API endpoints and the optional generator.
+
+After installing the Python development requirements, build a local copy from the repository root.
+
+```sh
+python -m scripts.browser_assets
+npm --prefix web ci --ignore-scripts
+npm --prefix web/demo install --ignore-scripts
+npm --prefix web run build:demo
+python -m http.server 8100 --bind 127.0.0.1 --directory web/dist
+```
+
+Open [the local demo](http://127.0.0.1:8100). Run `npm --prefix web run build` to restore the API client before serving from FastAPI.
 
 ## API examples
 
@@ -127,6 +149,15 @@ python scripts/browser_test.py
 ```
 
 [GitHub Actions](.github/workflows/ci.yml) is configured to run lint, tests, the evaluation gates, the React build, browser checks and a Docker Compose smoke test on pushes and pull requests.
+
+The [browser workflow](.github/workflows/browser.yml) stages a tested static build on `site-build`. GitHub Pages serves the released version on `gh-pages`. To release a new build after reviewing its tests, fast-forward the publishing branch from an authenticated clone.
+
+```sh
+git fetch origin
+git push origin refs/remotes/origin/site-build:refs/heads/gh-pages
+```
+
+The [public smoke test](.github/workflows/pages-smoke.yml) uses a fresh browser context and a synthetic PDF to verify the deployed site without signing in.
 
 ## Deployment scope
 

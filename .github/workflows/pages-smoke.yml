@@ -1,0 +1,36 @@
+name: Test the public demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages-smoke.yml']
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  public-demo:
+    if: github.repository == 'kvikitareddy-git/production-rag-api' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      FOLIO_DEMO_URL: https://kvikitareddy-git.github.io/production-rag-api/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.62.0 PyMuPDF==1.26.6
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Verify the public HTTPS response without credentials
+        run: |
+          curl -fLsS --retry 4 --retry-all-errors --max-time 25 "$FOLIO_DEMO_URL" | grep -F 'Folio · PDF'
+      - name: Test live PDF search on desktop and mobile layouts
+        run: python scripts/browser_test.py
