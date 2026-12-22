@@ -8,6 +8,9 @@ from tokenizers import Tokenizer
 ENCODER = ("Xenova/all-MiniLM-L6-v2", "751bff37182d3f1213fa05d7196b954e230abad9")
 
 
+RERANKER = ("Xenova/ms-marco-MiniLM-L-6-v2", "a09144355adeed5f58c8ed011d209bf8ee5a1fec")
+
+
 def files(spec):
     name, revision = spec
     return [
@@ -64,5 +67,21 @@ class Encoder(Transformer):
         return np.vstack(vectors)
 
 
+class CrossEncoder(Transformer):
+    """Joint attention across the question and each shortlisted passage."""
+
+    def __init__(self):
+        super().__init__(RERANKER, 512)
+
+    def score(self, question, passages):
+        logits = []
+        for start in range(0, len(passages), 8):
+            pairs = [(question, text) for text in passages[start : start + 8]]
+            output, _ = self.infer(pairs)
+            logits.extend(output.reshape(-1).tolist())
+        return logits
+
+
 if __name__ == "__main__":
     files(ENCODER)
+    files(RERANKER)

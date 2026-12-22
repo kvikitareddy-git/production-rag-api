@@ -3,7 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from rag.api import create_app
-from rag.model import Encoder
+from rag.model import CrossEncoder, Encoder
 
 
 @pytest.fixture(scope="session")
@@ -11,9 +11,14 @@ def encoder():
     return Encoder()
 
 
+@pytest.fixture(scope="session")
+def reranker():
+    return CrossEncoder()
+
+
 @pytest.fixture
-def client(tmp_path, encoder):
-    with TestClient(create_app(tmp_path / "test.db", encoder)) as client:
+def client(tmp_path, encoder, reranker):
+    with TestClient(create_app(tmp_path / "test.db", encoder, reranker)) as client:
         yield client
 
 
