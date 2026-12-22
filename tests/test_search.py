@@ -59,3 +59,17 @@ def test_real_cross_encoder(reranker):
         ["The railway terminal is on Lake Street.", "Flowers grow in Kolkata."],
     )
     assert good > bad
+
+
+def test_quote_repaired_only_inside_its_page():
+    from rag.answer import full_sentence
+
+    quote = "The room is near the"
+    start = {"document_id": "d", "id": 1, "page": 1, "text": "Meet here. " + quote}
+    wrong = {**start, "id": 2, "page": 2, "text": quote + " hall."}
+    complete = {**start, "id": 3, "text": quote + " lift. End."}
+    assert full_sentence(start, quote, [start, wrong]) == (start, quote)
+    assert full_sentence(start, quote, [start, wrong, complete]) == (
+        complete,
+        quote + " lift.",
+    )

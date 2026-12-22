@@ -1,0 +1,597 @@
+{
+  "answerable": 50,
+  "unanswerable": 8,
+  "runs": [
+    {
+      "mode": "vector",
+      "size": 64,
+      "chunks": 75,
+      "recall5": 1,
+      "mrr5": 0.94,
+      "answer_accuracy": 0.9,
+      "refusal_accuracy": 1,
+      "quote_support": 1,
+      "p95_ms": 1.67,
+      "mean_ms": 1.19,
+      "pipeline_p95_ms": 1.79,
+      "outside_first": [
+        {
+          "question": "Who signs off on international travel?",
+          "rank": 2
+        },
+        {
+          "question": "For how long is LX-202 covered?",
+          "rank": 2
+        },
+        {
+          "question": "What warranty comes with LX-220?",
+          "rank": 2
+        },
+        {
+          "question": "What is the warranty for MX-105?",
+          "rank": 2
+        },
+        {
+          "question": "What connectivity does the Dune beacon use?",
+          "rank": 2
+        },
+        {
+          "question": "How does the Bay beacon communicate?",
+          "rank": 2
+        }
+      ],
+      "misses": [
+        {
+          "question": "How much can I spend on taxis per day?",
+          "expected": "INR 800",
+          "actual": "The domestic meal allowance is INR 1200 per day.",
+          "rank": 1
+        },
+        {
+          "question": "When does coverage for AX-410 expire?",
+          "expected": "24 months",
+          "actual": "The AX-410 model is part of the Cliff series.",
+          "rank": 1
+        },
+        {
+          "question": "For how long is LX-202 covered?",
+          "expected": "36 months",
+          "actual": "The LX-202 model is part of the Cedar series.",
+          "rank": 2
+        },
+        {
+          "question": "What is the coverage period for MX-151?",
+          "expected": "27 months",
+          "actual": "The MX-151 model is part of the Bay series.",
+          "rank": 1
+        },
+        {
+          "question": "When does orientation begin for new studio members?",
+          "expected": "10 am",
+          "actual": "FOLIO / STUDIO GUIDE New members.",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "size": 64,
+      "chunks": 75,
+      "recall5": 1,
+      "mrr5": 0.9767,
+      "answer_accuracy": 0.9,
+      "refusal_accuracy": 1,
+      "quote_support": 1,
+      "p95_ms": 1.66,
+      "mean_ms": 1.24,
+      "pipeline_p95_ms": 1.78,
+      "outside_first": [
+        {
+          "question": "How much can I spend on taxis per day?",
+          "rank": 3
+        },
+        {
+          "question": "What connectivity does the Dune beacon use?",
+          "rank": 2
+        }
+      ],
+      "misses": [
+        {
+          "question": "How much can I spend on taxis per day?",
+          "expected": "INR 800",
+          "actual": "The domestic meal allowance is INR 1200 per day.",
+          "rank": 3
+        },
+        {
+          "question": "When does coverage for AX-410 expire?",
+          "expected": "24 months",
+          "actual": "The AX-410 model is part of the Cliff series.",
+          "rank": 1
+        },
+        {
+          "question": "For how long is LX-202 covered?",
+          "expected": "36 months",
+          "actual": "The LX-202 model is part of the Cedar series.",
+          "rank": 1
+        },
+        {
+          "question": "What is the coverage period for MX-151?",
+          "expected": "27 months",
+          "actual": "The MX-151 model is part of the Bay series.",
+          "rank": 1
+        },
+        {
+          "question": "When does orientation begin for new studio members?",
+          "expected": "10 am",
+          "actual": "FOLIO / STUDIO GUIDE New members.",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "mode": "rerank",
+      "size": 64,
+      "chunks": 75,
+      "recall5": 1,
+      "mrr5": 1.0,
+      "answer_accuracy": 1,
+      "refusal_accuracy": 1,
+      "quote_support": 1,
+      "p95_ms": 93.2,
+      "mean_ms": 80.04,
+      "pipeline_p95_ms": 119.04,
+      "outside_first": [],
+      "misses": []
+    },
+    {
+      "mode": "vector",
+      "size": 112,
+      "chunks": 39,
+      "recall5": 1,
+      "mrr5": 0.9467,
+      "answer_accuracy": 0.74,
+      "refusal_accuracy": 1,
+      "quote_support": 1,
+      "p95_ms": 1.25,
+      "mean_ms": 1.05,
+      "pipeline_p95_ms": 1.45,
+      "outside_first": [
+        {
+          "question": "What warranty comes with LX-220?",
+          "rank": 2
+        },
+        {
+          "question": "What is the warranty for MX-105?",
+          "rank": 2
+        },
+        {
+          "question": "How long does the MX-150 warranty last?",
+          "rank": 2
+        },
+        {
+          "question": "What is the coverage period for MX-151?",
+          "rank": 2
+        },
+        {
+          "question": "Where do I leave returned tripods?",
+          "rank": 3
+        }
+      ],
+      "misses": [
+        {
+          "question": "How much can I spend on taxis per day?",
+          "expected": "INR 800",
+          "actual": "The domestic meal allowance is INR 1200 per day.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Harbor scanner connect?",
+          "expected": "USB-C",
+          "actual": "FOLIO / DEVICE CATALOG Harbor portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "When does coverage for AX-410 expire?",
+          "expected": "24 months",
+          "actual": "I don't know based on the available documents.",
+          "rank": 1
+        },
+        {
+          "question": "Which port does the Cliff scanner use?",
+          "expected": "Micro USB",
+          "actual": "FOLIO / DEVICE CATALOG Cliff portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "Which connection does the Cove scanner support?",
+          "expected": "USB-B",
+          "actual": "FOLIO / DEVICE CATALOG Cove portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "For how long is LX-202 covered?",
+          "expected": "36 months",
+          "actual": "The LX-202 model is part of the Cedar series.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Cedar label printer connect?",
+          "expected": "Ethernet",
+          "actual": "FOLIO / DEVICE CATALOG Cedar label printer.",
+          "rank": 1
+        },
+        {
+          "question": "Which interface does the Maple printer use?",
+          "expected": "USB-A",
+          "actual": "FOLIO / DEVICE CATALOG Maple label printer.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Reef beacon connect?",
+          "expected": "Wi-Fi",
+          "actual": "FOLIO / DEVICE CATALOG Reef tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "What is the coverage period for MX-151?",
+          "expected": "27 months",
+          "actual": "I don't know based on the available documents.",
+          "rank": 2
+        },
+        {
+          "question": "How does the Bay beacon communicate?",
+          "expected": "Zigbee",
+          "actual": "FOLIO / DEVICE CATALOG Bay tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "Which network does the Delta beacon use?",
+          "expected": "LoRa",
+          "actual": "FOLIO / DEVICE CATALOG Delta tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "When does orientation begin for new studio members?",
+          "expected": "10 am",
+          "actual": "FOLIO / STUDIO GUIDE New members.",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "size": 112,
+      "chunks": 39,
+      "recall5": 1,
+      "mrr5": 0.98,
+      "answer_accuracy": 0.74,
+      "refusal_accuracy": 1,
+      "quote_support": 1,
+      "p95_ms": 1.34,
+      "mean_ms": 1.12,
+      "pipeline_p95_ms": 1.5,
+      "outside_first": [
+        {
+          "question": "How much can I spend on taxis per day?",
+          "rank": 2
+        },
+        {
+          "question": "Where do I leave returned tripods?",
+          "rank": 2
+        }
+      ],
+      "misses": [
+        {
+          "question": "How much can I spend on taxis per day?",
+          "expected": "INR 800",
+          "actual": "The domestic meal allowance is INR 1200 per day.",
+          "rank": 2
+        },
+        {
+          "question": "How does the Harbor scanner connect?",
+          "expected": "USB-C",
+          "actual": "FOLIO / DEVICE CATALOG Harbor portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "When does coverage for AX-410 expire?",
+          "expected": "24 months",
+          "actual": "I don't know based on the available documents.",
+          "rank": 1
+        },
+        {
+          "question": "Which port does the Cliff scanner use?",
+          "expected": "Micro USB",
+          "actual": "FOLIO / DEVICE CATALOG Cliff portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "Which connection does the Cove scanner support?",
+          "expected": "USB-B",
+          "actual": "FOLIO / DEVICE CATALOG Cove portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "For how long is LX-202 covered?",
+          "expected": "36 months",
+          "actual": "The LX-202 model is part of the Cedar series.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Cedar label printer connect?",
+          "expected": "Ethernet",
+          "actual": "FOLIO / DEVICE CATALOG Cedar label printer.",
+          "rank": 1
+        },
+        {
+          "question": "Which interface does the Maple printer use?",
+          "expected": "USB-A",
+          "actual": "FOLIO / DEVICE CATALOG Maple label printer.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Reef beacon connect?",
+          "expected": "Wi-Fi",
+          "actual": "FOLIO / DEVICE CATALOG Reef tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "What is the coverage period for MX-151?",
+          "expected": "27 months",
+          "actual": "I don't know based on the available documents.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Bay beacon communicate?",
+          "expected": "Zigbee",
+          "actual": "FOLIO / DEVICE CATALOG Bay tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "Which network does the Delta beacon use?",
+          "expected": "LoRa",
+          "actual": "FOLIO / DEVICE CATALOG Delta tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "When does orientation begin for new studio members?",
+          "expected": "10 am",
+          "actual": "FOLIO / STUDIO GUIDE New members.",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "mode": "rerank",
+      "size": 112,
+      "chunks": 39,
+      "recall5": 1,
+      "mrr5": 1.0,
+      "answer_accuracy": 1,
+      "refusal_accuracy": 1,
+      "quote_support": 1,
+      "p95_ms": 167.04,
+      "mean_ms": 137.13,
+      "pipeline_p95_ms": 208.6,
+      "outside_first": [],
+      "misses": []
+    },
+    {
+      "mode": "vector",
+      "size": 192,
+      "chunks": 25,
+      "recall5": 1,
+      "mrr5": 0.98,
+      "answer_accuracy": 0.74,
+      "refusal_accuracy": 1,
+      "quote_support": 1,
+      "p95_ms": 1.84,
+      "mean_ms": 1.41,
+      "pipeline_p95_ms": 2.18,
+      "outside_first": [
+        {
+          "question": "What warranty comes with LX-220?",
+          "rank": 2
+        },
+        {
+          "question": "What is the warranty for MX-105?",
+          "rank": 2
+        }
+      ],
+      "misses": [
+        {
+          "question": "How much can I spend on taxis per day?",
+          "expected": "INR 800",
+          "actual": "The domestic meal allowance is INR 1200 per day.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Harbor scanner connect?",
+          "expected": "USB-C",
+          "actual": "FOLIO / DEVICE CATALOG Harbor portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "When does coverage for AX-410 expire?",
+          "expected": "24 months",
+          "actual": "I don't know based on the available documents.",
+          "rank": 1
+        },
+        {
+          "question": "Which port does the Cliff scanner use?",
+          "expected": "Micro USB",
+          "actual": "FOLIO / DEVICE CATALOG Cliff portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "Which connection does the Cove scanner support?",
+          "expected": "USB-B",
+          "actual": "FOLIO / DEVICE CATALOG Cove portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "For how long is LX-202 covered?",
+          "expected": "36 months",
+          "actual": "The LX-202 model is part of the Cedar series.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Cedar label printer connect?",
+          "expected": "Ethernet",
+          "actual": "FOLIO / DEVICE CATALOG Cedar label printer.",
+          "rank": 1
+        },
+        {
+          "question": "Which interface does the Maple printer use?",
+          "expected": "USB-A",
+          "actual": "FOLIO / DEVICE CATALOG Maple label printer.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Reef beacon connect?",
+          "expected": "Wi-Fi",
+          "actual": "FOLIO / DEVICE CATALOG Reef tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "What is the coverage period for MX-151?",
+          "expected": "27 months",
+          "actual": "I don't know based on the available documents.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Bay beacon communicate?",
+          "expected": "Zigbee",
+          "actual": "FOLIO / DEVICE CATALOG Bay tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "Which network does the Delta beacon use?",
+          "expected": "LoRa",
+          "actual": "FOLIO / DEVICE CATALOG Delta tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "When does orientation begin for new studio members?",
+          "expected": "10 am",
+          "actual": "FOLIO / STUDIO GUIDE New members.",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "size": 192,
+      "chunks": 25,
+      "recall5": 1,
+      "mrr5": 0.99,
+      "answer_accuracy": 0.74,
+      "refusal_accuracy": 1,
+      "quote_support": 1,
+      "p95_ms": 1.65,
+      "mean_ms": 1.28,
+      "pipeline_p95_ms": 1.91,
+      "outside_first": [
+        {
+          "question": "How much can I spend on taxis per day?",
+          "rank": 2
+        }
+      ],
+      "misses": [
+        {
+          "question": "How much can I spend on taxis per day?",
+          "expected": "INR 800",
+          "actual": "The domestic meal allowance is INR 1200 per day.",
+          "rank": 2
+        },
+        {
+          "question": "How does the Harbor scanner connect?",
+          "expected": "USB-C",
+          "actual": "FOLIO / DEVICE CATALOG Harbor portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "When does coverage for AX-410 expire?",
+          "expected": "24 months",
+          "actual": "I don't know based on the available documents.",
+          "rank": 1
+        },
+        {
+          "question": "Which port does the Cliff scanner use?",
+          "expected": "Micro USB",
+          "actual": "FOLIO / DEVICE CATALOG Cliff portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "Which connection does the Cove scanner support?",
+          "expected": "USB-B",
+          "actual": "FOLIO / DEVICE CATALOG Cove portable scanner.",
+          "rank": 1
+        },
+        {
+          "question": "For how long is LX-202 covered?",
+          "expected": "36 months",
+          "actual": "The LX-202 model is part of the Cedar series.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Cedar label printer connect?",
+          "expected": "Ethernet",
+          "actual": "FOLIO / DEVICE CATALOG Cedar label printer.",
+          "rank": 1
+        },
+        {
+          "question": "Which interface does the Maple printer use?",
+          "expected": "USB-A",
+          "actual": "FOLIO / DEVICE CATALOG Maple label printer.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Reef beacon connect?",
+          "expected": "Wi-Fi",
+          "actual": "FOLIO / DEVICE CATALOG Reef tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "What is the coverage period for MX-151?",
+          "expected": "27 months",
+          "actual": "I don't know based on the available documents.",
+          "rank": 1
+        },
+        {
+          "question": "How does the Bay beacon communicate?",
+          "expected": "Zigbee",
+          "actual": "FOLIO / DEVICE CATALOG Bay tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "Which network does the Delta beacon use?",
+          "expected": "LoRa",
+          "actual": "FOLIO / DEVICE CATALOG Delta tracking beacon.",
+          "rank": 1
+        },
+        {
+          "question": "When does orientation begin for new studio members?",
+          "expected": "10 am",
+          "actual": "FOLIO / STUDIO GUIDE New members.",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "mode": "rerank",
+      "size": 192,
+      "chunks": 25,
+      "recall5": 1,
+      "mrr5": 1.0,
+      "answer_accuracy": 1,
+      "refusal_accuracy": 1,
+      "quote_support": 1,
+      "p95_ms": 183.33,
+      "mean_ms": 157.62,
+      "pipeline_p95_ms": 240.95,
+      "outside_first": [],
+      "misses": []
+    }
+  ]
+}

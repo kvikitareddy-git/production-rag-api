@@ -6,3 +6,8 @@ __pycache__/
 data/
 .env
 .DS_Store
+web/node_modules/
+web/dist/
+.coverage
+
+current-results.json

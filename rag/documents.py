@@ -1,31 +1,45 @@
 """Extract pages separately so overlapping chunks always belong to one page."""
 
-import re
-from threading import Lock
-import pymupdf
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
 
-_pdf_lock = Lock()
+MAX_PDF = 10 * 1024 * 1024
+DEFAULT_SIZE = 64
 
 
 def read_pages(raw: bytes) -> list[str]:
+    if len(raw) > MAX_PDF:
+        raise ValueError("Choose a PDF up to 10 MiB.")
     if not raw.startswith(b"%PDF-"):
         raise ValueError("Select a PDF with readable text.")
+    worker = Path(__file__).with_name("pdf_worker.py")
     try:
-        # PyMuPDF does not support concurrent calls from different threads.
-        with _pdf_lock, pymupdf.open(stream=raw, filetype="pdf") as pdf:
-            if pdf.needs_pass:
-                raise ValueError("Unlock the PDF before uploading.")
-            pages = [
-                re.sub(r"\s+", " ", page.get_text(sort=True)).strip() for page in pdf
-            ]
-    except (pymupdf.FileDataError, RuntimeError) as exc:
-        raise ValueError("The PDF could not be read.") from exc
-    if not any(pages):
-        raise ValueError("No readable text. Use OCR on scanned pages first.")
-    return pages
+        result = subprocess.run(
+            [sys.executable, "-I", str(worker)],
+            input=raw,
+            capture_output=True,
+            check=True,
+            timeout=15,
+            env={
+                key: os.environ[key]
+                for key in ("PATH", "SYSTEMROOT", "WINDIR", "TEMP")
+                if key in os.environ
+            },
+        )
+        data = json.loads(result.stdout)
+    except (subprocess.SubprocessError, json.JSONDecodeError) as e:
+        raise ValueError(
+            "The PDF could not be decoded within the resource limits."
+        ) from e
+    if "error" in data:
+        raise ValueError(data["error"])
+    return data["pages"]
 
 
-def chunks(pages, tokenizer, size=192, overlap=32):
+def chunks(pages, tokenizer, size=DEFAULT_SIZE, overlap=32):
     """Slice offsets in the source text, preserving case, punctuation and page numbers."""
     if not 0 <= overlap < size <= 254:
         raise ValueError("Chunk size must fit the encoder and exceed overlap.")

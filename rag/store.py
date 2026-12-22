@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .documents import chunks, read_pages
+from .documents import DEFAULT_SIZE, chunks, read_pages
 from .model import Encoder
 
 
@@ -59,7 +59,7 @@ class Library:
                 for r in db.execute("SELECT * FROM documents ORDER BY rowid DESC")
             ]
 
-    def add(self, filename: str, raw: bytes, size=192):
+    def add(self, filename: str, raw: bytes, size=DEFAULT_SIZE):
         key = hashlib.sha256(raw).hexdigest()
         existing = next((doc for doc in self.documents() if doc["id"] == key), None)
         if existing:
@@ -68,8 +68,20 @@ class Library:
         parts = list(chunks(pages, self.encoder.splitter, size))
         if not parts:
             raise ValueError("The document contains no indexable text.")
+        if len(parts) > 1500:
+            raise ValueError(
+                "The document exceeds 1500 chunks. Split it into smaller files."
+            )
         vectors = self.encoder.embed([text for _, text in parts])
         with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if (
+                db.execute("SELECT count(*) FROM passages").fetchone()[0] + len(parts)
+                > 10000
+            ):
+                raise ValueError(
+                    "The library is full. Remove a document to free space."
+                )
             inserted = db.execute(
                 "INSERT OR IGNORE INTO documents(id,filename,pages,chunks) VALUES (?,?,?,?)",
                 (key, filename, len(pages), len(parts)),

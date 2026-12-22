@@ -1,0 +1,59 @@
+filename,page,question,expected
+Travel Handbook.pdf,1,When are travel receipts due?,14 calendar days
+Travel Handbook.pdf,1,Where do I file expense claims?,Atlas portal
+Travel Handbook.pdf,2,How much can I spend on taxis per day?,INR 800
+Travel Handbook.pdf,2,Who authorizes late-night airport pickups?,duty manager
+Travel Handbook.pdf,3,What is the standard hotel limit per night?,INR 4500
+Travel Handbook.pdf,3,How early must I cancel hotel reservations?,24 hours
+Travel Handbook.pdf,4,What is the domestic meal allowance?,INR 1200
+Travel Handbook.pdf,4,How much is allowed for a client lunch?,INR 2000
+Travel Handbook.pdf,5,Which rail class is standard for intercity travel?,AC Chair Car
+Travel Handbook.pdf,5,How far ahead should rail tickets be booked?,7 days
+Travel Handbook.pdf,6,Which class should I book for flights under four hours?,economy class
+Travel Handbook.pdf,6,What is the maximum flight change fee?,INR 2500
+Travel Handbook.pdf,7,What proportion of travel expenses can a cash advance cover?,60 percent
+Travel Handbook.pdf,7,When should I return unused advance funds?,5 working days
+Travel Handbook.pdf,8,Who signs off on international travel?,regional director
+Travel Handbook.pdf,8,How early should visa requests be submitted?,30 days
+Travel Handbook.pdf,9,How much is budgeted for conference registration?,INR 18000
+Travel Handbook.pdf,9,When are conference notes due?,10 business days
+Travel Handbook.pdf,10,What is the domestic checked baggage allowance?,20 kilograms
+Travel Handbook.pdf,10,Where should I report lost baggage?,airline service counter
+Device Catalog.pdf,1,What is the warranty for AX-401?,18 months
+Device Catalog.pdf,1,How does the Harbor scanner connect?,USB-C
+Device Catalog.pdf,2,When does coverage for AX-410 expire?,24 months
+Device Catalog.pdf,2,Which port does the Cliff scanner use?,Micro USB
+Device Catalog.pdf,3,AX-411 warranty period?,12 months
+Device Catalog.pdf,3,Which connection does the Cove scanner support?,USB-B
+Device Catalog.pdf,4,For how long is LX-202 covered?,36 months
+Device Catalog.pdf,4,How does the Cedar label printer connect?,Ethernet
+Device Catalog.pdf,5,What warranty comes with LX-220?,15 months
+Device Catalog.pdf,5,What connectivity does the Pine printer have?,Bluetooth
+Device Catalog.pdf,6,How many months of warranty does LX-222 have?,9 months
+Device Catalog.pdf,6,Which interface does the Maple printer use?,USB-A
+Device Catalog.pdf,7,What is the warranty for MX-105?,30 months
+Device Catalog.pdf,7,What connectivity does the Dune beacon use?,NFC
+Device Catalog.pdf,8,How long does the MX-150 warranty last?,21 months
+Device Catalog.pdf,8,How does the Reef beacon connect?,Wi-Fi
+Device Catalog.pdf,9,What is the coverage period for MX-151?,27 months
+Device Catalog.pdf,9,How does the Bay beacon communicate?,Zigbee
+Device Catalog.pdf,10,How long is the warranty on MX-115?,6 months
+Device Catalog.pdf,10,Which network does the Delta beacon use?,LoRa
+Studio Guide.pdf,1,When does the studio close on Saturdays?,6 pm
+Studio Guide.pdf,1,Who manages the studio calendar?,Mira Sen
+Studio Guide.pdf,2,How many people fit in the Indigo room?,16 people
+Studio Guide.pdf,2,Where is the Saffron room located?,third floor
+Studio Guide.pdf,3,How long can studio cameras be borrowed?,3 days
+Studio Guide.pdf,3,Where do I leave returned tripods?,Room B
+Studio Guide.pdf,4,What does colour printing cost per sheet?,INR 8
+Studio Guide.pdf,4,How long do poster orders take?,2 working days
+Studio Guide.pdf,5,When does orientation begin for new studio members?,10 am
+Studio Guide.pdf,5,Who issues replacement studio badges?,Nikhil Rao
+,,What is the warranty for MX-999?,
+,,How many employees own pets?,
+,,Who wrote the national anthem?,
+,,What is the conference parking fee?,
+,,What is the monthly salary for the studio manager?,
+,,When is the next lunar eclipse?,
+,,How do I change the battery on AX-401?,
+,,What is the studio Wi-Fi password?,
