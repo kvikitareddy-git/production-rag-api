@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright, expect
 import pymupdf
 
 
-def check(base):
+def check(base, demo=False):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
             executable_path=os.getenv("CHROMIUM_PATH"),
@@ -23,7 +23,9 @@ def check(base):
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.set_default_timeout(12000)
+        page.set_default_timeout(60000 if demo else 12000)
+        if demo:
+            expect.set_options(timeout=60000)
 
         def button(text):
             return page.get_by_role("button", name=text, exact=True)
@@ -39,13 +41,16 @@ def check(base):
             editor.press("Enter")
 
         page.goto(base)
-        expect(page.get_by_text("API online")).to_be_visible()
+        status = "On device" if demo else "API online"
+        expect(page.get_by_text(status)).to_be_visible()
         picture("home")
         page.set_viewport_size({"width": 390, "height": 844})
         picture("mobile")
         page.set_viewport_size({"width": 1440, "height": 900})
         page.get_by_text("When are travel receipts due?").click()
         expect(page.locator(".answer p")).to_contain_text("14 calendar days")
+        if demo:
+            expect(page.get_by_text("Models unavailable.", exact=False)).to_have_count(0)
         picture("answer")
         button("Travel Handbook.pdf · p. 1").click()
         expect(page.locator("mark")).to_contain_text("14 calendar days")
@@ -74,7 +79,7 @@ def check(base):
         page.locator("input[type=file]").set_input_files(
             {"name": "visitor.pdf", "mimeType": "application/pdf", "buffer": raw}
         )
-        expect(page.locator(".doc")).to_have_count(4, timeout=10000)
+        expect(page.locator(".doc")).to_have_count(4, timeout=30000)
         picture("documents")
         page.get_by_text("visitor.pdf", exact=True).click()
         submit("When does the telescope open?")
@@ -96,6 +101,9 @@ def check(base):
 
 
 if __name__ == "__main__":
+    if demo_url := os.getenv("FOLIO_DEMO_URL"):
+        check(demo_url, demo=True)
+        sys.exit(0)
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]

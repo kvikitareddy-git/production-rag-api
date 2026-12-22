@@ -11,3 +11,6 @@ web/dist/
 .coverage
 
 current-results.json
+
+web/public/browser/
+web/demo/node_modules/

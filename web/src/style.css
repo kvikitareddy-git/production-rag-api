@@ -1340,3 +1340,16 @@ pre {
     transition: none !important;
   }
 }
+
+.browser-note {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font-size:13px;
+  line-height:1.4;
+  margin:13px auto 0;
+  color:#635d71;
+}
+.browser-note svg {flex-shrink:0;}
+@media(max-width:410px){.browser-note{font-size:12px;}}

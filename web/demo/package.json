@@ -1,0 +1,9 @@
+{
+  "name": "folio-in-browser",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "onnxruntime-web": "1.31.1",
+    "pdfjs-dist": "6.5.438"
+  }
+}

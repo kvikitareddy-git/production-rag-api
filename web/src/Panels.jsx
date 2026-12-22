@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { api } from "./api";
 
+const browser=import.meta.env.MODE==="browser";
 export const modes = {
   rerank: "Hybrid + rerank",
   hybrid: "Hybrid",
@@ -72,7 +73,7 @@ export function Evidence({ result, source, close }) {
         <>
           <div className="trace">
             <span>
-              Retrieval<strong>{modes[trace.mode]}</strong>
+              Retrieval<strong>{browser && trace.fallback ? "Text search" : modes[trace.mode]}</strong>
             </span>
             <span>
               Answer<strong>{trace.cached ? "Cached" : trace.strategy}</strong>
@@ -265,13 +266,12 @@ function Analytics({ data: d }) {
     ["Rated helpful", d.ratings ? d.helpful + " / " + d.ratings : "—"],
     ["Abstentions", d.abstentions],
     ["Model fallbacks", d.fallbacks],
-    ["HTTP 5xx rate", percent(d.error_rate)],
+    browser ? ["Indexed PDFs",d.documents] : ["HTTP 5xx rate", percent(d.error_rate)],
   ];
   return (
     <>
       <p className="sub">
-        The latest 500 queries in this workspace. HTTP counters cover the full
-        database history.
+        {browser ? "Up to 500 queries from this tab. Refreshing clears the data." : "The latest 500 queries in this workspace. HTTP counters cover the full database history."}
       </p>
       {d.alerts.map((msg) => (
         <div className="warning" key={msg}>
@@ -324,7 +324,7 @@ function Evaluation({ data }) {
   return (
     <>
       <p className="sub">
-        Saved benchmark on three fictional PDFs with {data.answerable}{" "}
+        {browser?"Saved FastAPI benchmark":"Saved benchmark"} on three fictional PDFs with {data.answerable}{" "}
         answerable questions and {data.unanswerable} unsupported questions. Your
         uploads are excluded.
       </p>
@@ -431,11 +431,9 @@ export function Help({ close }) {
         stands alone. Chats stay in this tab until you reload.
       </p>
       <p>
-        Indexed text persists on the server until you remove the PDF. Everyone
-        with workspace access shares the library. Use non-sensitive documents
-        for demos.
+        {browser?"PDFs, questions and feedback stay in memory in this tab. Refresh to clear them. The first use downloads up to 60 MB of models and search software. If your device can’t load them, Folio switches to text search.":"Indexed text persists on the server until you remove the PDF. Everyone with workspace access shares the library. Use non-sensitive documents for demos."}
       </p>
-      <a href="/docs" target="_blank" rel="noreferrer" className="link">
+      <a href={browser?"https://github.com/kvikitareddy-git/production-rag-api#api-examples":"/docs"} target="_blank" rel="noreferrer" className="link">
         API documentation <ArrowUpRight />
       </a>
     </Modal>

@@ -39,6 +39,7 @@ import { Book } from "./Book";
 import { Dashboard, Documents, Evidence, Help, Modal, modes } from "./Panels";
 import "./style.css";
 
+const browser = import.meta.env.MODE === "browser";
 const examples = [
   {
     icon: Plane,
@@ -79,7 +80,7 @@ function Sidebar({
   return (
     <aside>
       <div className="brand">
-        <img src="/folio.svg" alt="" width="34" />
+        <img src={import.meta.env.BASE_URL + "folio.svg"} alt="" width="34" />
         Folio
         <button
           className="icon mobile"
@@ -137,9 +138,9 @@ function Sidebar({
           <CircleHelp />
           How it works
         </button>
-        <a href="/docs" className="nav" target="_blank" rel="noreferrer">
+        <a href={browser ? "https://github.com/kvikitareddy-git/production-rag-api" : "/docs"} className="nav" target="_blank" rel="noreferrer">
           <BookOpen />
-          API docs
+          {browser ? "View on GitHub" : "API docs"}
           <ArrowUpRight />
         </a>
       </div>
@@ -242,7 +243,7 @@ function Turn({ turn, show, vote, notify }) {
     <div className="turn">
       <div className="question">{question}</div>
       <div className="reply">
-        <img src="/folio.svg" alt="Folio" />
+        <img src={import.meta.env.BASE_URL + "folio.svg"} alt="Folio" />
         {!result ? (
           <p className={turn.partial ? "" : "pending"}>
             {turn.partial || turn.progress || "Searching documents…"}
@@ -273,7 +274,7 @@ function Turn({ turn, show, vote, notify }) {
             )}
             {result.trace.fallback && (
               <small>
-                Generation was unavailable. Showing a local excerpt.
+                {browser ? "Models unavailable. Using text search. Reload to try again." : "Generation was unavailable. Showing a local excerpt."}
               </small>
             )}
             <div className="actions">
@@ -442,7 +443,7 @@ function App() {
         const form = new FormData();
         form.append("file", f);
         try {
-          added.push(await api("/documents", "POST", form));
+          added.push(await api("/documents", "POST", form, setWorking));
         } catch (e) {
           errors.push(e.message);
         }
@@ -525,6 +526,7 @@ function App() {
       const result = await ask(
         { question: q, document_id: scope || null, mode },
         (type, data) => {
+          if (type === "progress") update({progress:data.message});
           if (type === "delta") {
             partial += data.text;
             update({ partial });
@@ -695,7 +697,7 @@ function App() {
             ) : (
               <span className={"connection " + status}>
                 <i />
-                {status === "online" ? "API online" : "Connecting"}
+                {status === "online" ? (browser ? "On device" : "API online") : "Connecting"}
               </span>
             )}
             <button
@@ -749,6 +751,7 @@ function App() {
                   : "Upload a PDF and get answers with exact page citations."}
               </p>
               {compose}
+              {browser && <div className="browser-note"><LockKeyhole size={14} aria-hidden="true" /> Your PDFs stay in this tab and clear on refresh.</div>}
               {available.length > 0 && (
                 <section className="examples">
                   <h4>
@@ -790,7 +793,7 @@ function App() {
             <div className="reply-box">
               {compose}
               <small>
-                Each question searches your selected documents independently.
+                {browser?"Your PDFs and chats stay in this tab until you refresh.":"Each question searches your selected documents independently."}
               </small>
             </div>
           </>

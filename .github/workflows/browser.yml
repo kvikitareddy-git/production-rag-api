@@ -1,0 +1,109 @@
+name: Browser demo
+on:
+  push:
+    branches: [main]
+    paths:
+      - web/**
+      - evaluation/**
+      - rag/**
+      - scripts/browser*
+      - .github/workflows/browser.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: browser-demo
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "120"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: constraints.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: minilm-${{ runner.os }}-${{ hashFiles('rag/model.py') }}
+      - name: Export the fictional corpus and the pinned neural models
+        run: |
+          python -m pip install -c constraints.txt -r requirements.txt
+          python -m scripts.browser_assets
+      - name: Build the browser edition
+        working-directory: web
+        run: |
+          npm ci --ignore-scripts
+          npm install --prefix demo --ignore-scripts --no-audit
+          npm test
+          npm run build:demo
+          cp demo/NOTICE.txt dist/notices.txt
+          cp demo/node_modules/pdfjs-dist/LICENSE dist/apache-2.0.txt
+          for license in node_modules/@fontsource-variable/{source-serif-4,dm-sans}/LICENSE* node_modules/lucide-react/LICENSE*; do
+            if test -f "$license"; then
+              printf '\n\n' >> dist/notices.txt
+              cat "$license" >> dist/notices.txt
+            fi
+          done
+      - name: Check citations, upload, feedback and mobile layout under a project subpath
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps --only-shell chromium
+          python -m http.server 8100 --bind 127.0.0.1 --directory web > "$RUNNER_TEMP/folio.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8100/dist/ > /dev/null
+          FOLIO_DEMO_URL=http://127.0.0.1:8100/dist/ python scripts/browser_test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist/
+          if-no-files-found: error
+          retention-days: 3
+
+  stage:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the generated files branch
+        run: |
+          if git ls-remote --exit-code --heads origin site-build >/dev/null; then
+            git fetch --depth=1 origin site-build
+            git switch -c site-build FETCH_HEAD
+            git rm -r --ignore-unmatch -- assets browser index.html folio.svg notices.txt apache-2.0.txt
+          else
+            git switch --orphan site-build
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+      - name: Stage only tested static assets
+        run: |
+          touch .nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- .nojekyll index.html folio.svg assets browser notices.txt apache-2.0.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Build Folio demo from ${GITHUB_SHA:0:8}"
+            git push origin HEAD:refs/heads/site-build
+          fi
+          git rev-parse HEAD
