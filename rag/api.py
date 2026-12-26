@@ -1,4 +1,4 @@
-"""Folio's single-workspace HTTP API and React host."""
+"""AskPDF's single-workspace HTTP API and React host."""
 
 import asyncio
 import json
@@ -74,7 +74,7 @@ def create_app(path=None, encoder=None, reranker=None):
     # header to the OpenAPI client when workspace protection is enabled.
     auth = [Depends(APIKeyHeader(name="X-API-Key", auto_error=False))] if key else []
     app = FastAPI(
-        title="Folio · Production RAG API",
+        title="AskPDF · Production RAG API",
         version="3.0.0",
         lifespan=lifespan,
         dependencies=auth,

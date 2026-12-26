@@ -1,4 +1,4 @@
-name: Folio checks
+name: AskPDF checks
 on: [push, pull_request]
 permissions:
   contents: read

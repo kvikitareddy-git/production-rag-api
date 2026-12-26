@@ -1,4 +1,4 @@
-# Folio · Production RAG API
+# AskPDF · Document Q&A with citations
 
 **Ask a PDF a question, then open the page that supports the answer.**
 
@@ -8,7 +8,7 @@
 >
 > **18 months** · Device Catalog.pdf, page 1
 
-Choose this question in the sample library and click the citation to check the highlighted passage. Change the model number to **MX-999** to see how Folio handles a question without supporting evidence. You can also open your own searchable PDF. The public demo processes files in your browser and clears them on refresh.
+Choose this question in the sample library and click the citation to check the highlighted passage. Change the model number to **MX-999** to see how AskPDF handles a question without supporting evidence. You can also open your own searchable PDF. The public demo processes files in your browser and clears them on refresh.
 
 ## What changed when I added reranking?
 
@@ -26,7 +26,7 @@ With Docker Desktop running, open a terminal in the project folder and run
 docker compose up --build --wait
 ```
 
-Open [Folio](http://127.0.0.1:8000) and click one of the three sample questions. The first click indexes three fictional PDFs. You can also drop in a PDF with selectable text. The first build downloads the pinned models, then the container loads them offline.
+Open [AskPDF](http://127.0.0.1:8000) and click one of the three sample questions. The first click indexes three fictional PDFs. You can also drop in a PDF with selectable text. The first build downloads the pinned models, then the container loads them offline.
 
 1. Ask **What is the warranty for AX-401?** Open the citation and verify the **18 months** answer on page 1 of the device catalog.
 2. Change the code to **MX-999**. The app should say it lacks evidence.

@@ -103,7 +103,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- .nojekyll index.html folio.svg assets browser notices.txt apache-2.0.txt
           if ! git diff --cached --quiet; then
-            git commit -m "Build Folio demo from ${GITHUB_SHA:0:8}"
+            git commit -m "Build AskPDF demo from ${GITHUB_SHA:0:8}"
             git push origin HEAD:refs/heads/site-build
           fi
           git rev-parse HEAD

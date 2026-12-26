@@ -81,7 +81,7 @@ function Sidebar({
     <aside>
       <div className="brand">
         <img src={import.meta.env.BASE_URL + "folio.svg"} alt="" width="34" />
-        Folio
+        AskPDF
         <button
           className="icon mobile"
           onClick={hide}
@@ -243,7 +243,7 @@ function Turn({ turn, show, vote, notify }) {
     <div className="turn">
       <div className="question">{question}</div>
       <div className="reply">
-        <img src={import.meta.env.BASE_URL + "folio.svg"} alt="Folio" />
+        <img src={import.meta.env.BASE_URL + "folio.svg"} alt="AskPDF" />
         {!result ? (
           <p className={turn.partial ? "" : "pending"}>
             {turn.partial || turn.progress || "Searching documents…"}

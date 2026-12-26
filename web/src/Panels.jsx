@@ -210,7 +210,7 @@ export function Documents({ docs, upload, samples, select, remove, busy }) {
         </div>
       ) : (
         <p className="muted">
-          Upload a PDF or add the three fictional handbooks to try Folio.
+          Upload a PDF or add the three fictional handbooks to try AskPDF.
         </p>
       )}
     </section>
@@ -412,7 +412,7 @@ function Evaluation({ data }) {
 
 export function Help({ close }) {
   return (
-    <Modal title="How Folio works" onClose={close}>
+    <Modal title="How AskPDF works" onClose={close}>
       <p>
         Upload a searchable PDF or try one of the sample questions. Samples add
         three fictional PDFs to your library. Use the document menu to narrow
@@ -431,7 +431,7 @@ export function Help({ close }) {
         stands alone. Chats stay in this tab until you reload.
       </p>
       <p>
-        {browser?"PDFs, questions and feedback stay in memory in this tab. Refresh to clear them. The first use downloads up to 60 MB of models and search software. If your device can’t load them, Folio switches to text search.":"Indexed text persists on the server until you remove the PDF. Everyone with workspace access shares the library. Use non-sensitive documents for demos."}
+        {browser?"PDFs, questions and feedback stay in memory in this tab. Refresh to clear them. The first use downloads up to 60 MB of models and search software. If your device can’t load them, AskPDF switches to text search.":"Indexed text persists on the server until you remove the PDF. Everyone with workspace access shares the library. Use non-sensitive documents for demos."}
       </p>
       <a href={browser?"https://github.com/kvikitareddy-git/production-rag-api#api-examples":"/docs"} target="_blank" rel="noreferrer" className="link">
         API documentation <ArrowUpRight />

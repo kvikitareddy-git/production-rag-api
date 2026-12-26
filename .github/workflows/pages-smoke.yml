@@ -31,6 +31,6 @@ jobs:
           python -m playwright install --with-deps --only-shell chromium
       - name: Verify the public HTTPS response without credentials
         run: |
-          curl -fLsS --retry 4 --retry-all-errors --max-time 25 "$FOLIO_DEMO_URL" | grep -F 'Folio · PDF'
+          curl -fLsS --retry 4 --retry-all-errors --max-time 25 "$FOLIO_DEMO_URL" | grep -F 'AskPDF · PDF'
       - name: Test live PDF search on desktop and mobile layouts
         run: python scripts/browser_test.py
