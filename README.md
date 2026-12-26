@@ -1,18 +1,20 @@
 # Folio · Production RAG API
 
-**[Try the live demo](https://kvikitareddy-git.github.io/production-rag-api/)** · [How the browser version works](#browser-demo) · [Run the API](#quick-start)
+**Ask a PDF a question, then open the page that supports the answer.**
 
-Select **What is the warranty for AX-401?** to try the sample library. Open the page 1 citation to check the answer. You can also use your own searchable PDF. The public demo processes documents in your browser and clears them on refresh.
+[Try the live demo](https://kvikitareddy-git.github.io/production-rag-api/) · [Compare search methods](#what-the-benchmark-showed) · [Run the API](#quick-start) · [How the browser demo works](#browser-demo)
 
-Folio answers questions about PDFs and shows the exact page behind each answer. Click a citation to see the highlighted passage, inspect how other passages ranked, or flag an answer that missed the point.
+> **What is the warranty for AX-401?**
+>
+> **18 months** · Device Catalog.pdf, page 1
+
+Choose this question in the sample library and click the citation to check the highlighted passage. Change the model number to **MX-999** to see how Folio handles a question without supporting evidence. You can also open your own searchable PDF. The public demo processes files in your browser and clears them on refresh.
+
+## What changed when I added reranking?
+
+On 25 pages from three fictional documents, vector search returned the correct answer and page for **45 of 50** questions. Hybrid search with reranking and sentence scoring reached **50 of 50**. On a warmed CPU, 95% of queries finished within **119 ms** with reranking, compared with **1.79 ms** for vector search. The test excluded HTTP requests and caching.
 
 **FastAPI · React · SQLite · ONNX Runtime · BM25 · Redis · Docker**
-
-> **When are travel receipts due?**
->
-> Travel receipts must be submitted within 14 calendar days of returning home.
->
-> **Travel Handbook.pdf · Page 1** — from the included fictional sample library
 
 The default setup runs locally on a CPU. It uses a neural retriever and a cross-encoder to select a verbatim answer. No paid API key is required. For generated prose, you can enable a Chat Completions endpoint with citation checks and a local fallback.
 
