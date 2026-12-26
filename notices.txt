@@ -1,4 +1,4 @@
-Folio uses PDF.js by Mozilla (Apache 2.0) and quantized ONNX weights from
+AskPDF uses PDF.js by Mozilla (Apache 2.0) and quantized ONNX weights from
 Xenova/all-MiniLM-L6-v2 and Xenova/ms-marco-MiniLM-L-6-v2, based on the
 Sentence Transformers and CrossEncoder MiniLM models (Apache 2.0).
 The BERT vocabulary is extracted from the model tokenizer. See apache-2.0.txt.
